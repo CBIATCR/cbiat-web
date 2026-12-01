@@ -1,0 +1,4 @@
+.badge { display:inline-block; border-radius:2rem; padding:.2rem .65rem; background:#e8edf1; font-size:.85rem; }
+.badge[data-state="approved"] { color:#205438; background:#dceee5; }
+.badge[data-state="pending"] { color:#69480a; background:#fff0c6; }
+.badge[data-state="rejected"] { color:#823025; background:#f7e6e2; }
