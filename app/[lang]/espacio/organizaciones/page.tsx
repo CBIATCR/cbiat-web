@@ -1,3 +1,4 @@
+import styles from "./management.module.css";
 import { notFound,redirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { isLocale } from "@/lib/i18n";
@@ -18,7 +19,7 @@ export default async function MyOrganizations({params,searchParams}:{params:Prom
   const {data,error}=await client.from("organizations").select("id,name,kind,description,website,location,status,revision").eq("owner_id",user.id).order("name");
   const {result}=await searchParams;
   function form(org?: ManagedOrganization) {
-    return <form action={submitOrganization} className="profile-fields">
+    return <form action={submitOrganization} className={styles.form}>
       <input type="hidden" name="lang" value={lang}/>
       {org && <><input type="hidden" name="id" value={org.id}/><input type="hidden" name="revision" value={org.revision}/></>}
       <label>{es?"Nombre":"Name"}<input name="name" defaultValue={org?.name} maxLength={160} required/></label>
@@ -32,11 +33,17 @@ export default async function MyOrganizations({params,searchParams}:{params:Prom
       <button className="button button-dark">{es?"Enviar a revisión":"Submit for review"}</button>
     </form>;
   }
-  return <main className="account-page"><div className="account account-narrow">
+  return <main className="account-page"><div className="account">
     <Breadcrumbs lang={lang} parent="espacio" current={title}/><h1>{title}</h1>
     {result && <p role="status">{result==="saved"?(es?"Ficha guardada.":"Listing saved."):result==="logo"?(es?"Usá PNG o JPG de hasta 128 KB.":"Use a PNG or JPG up to 128 KB."):(es?"No se guardó. Revisá los datos y el estado de la ficha.":"Unable to save. Check the fields and listing status.")}</p>}
-    <details><summary>{es?"Registrar organización":"Register organization"}</summary>{form()}</details>
+    <details className={styles.create}><summary>{es?"Registrar organización":"Register organization"}</summary>{form()}</details>
     {error && <p role="alert">{es?"No se pudieron cargar las fichas.":"Unable to load listings."}</p>}
-    {(data as ManagedOrganization[]|null)?.map(org=><details key={org.id}><summary>{org.name} · {statusLabel(org.status,es)}</summary>{form(org)}</details>)}
+    {!error && data?.length===0 && <p className={styles.empty}>{es?"Todavía no registraste organizaciones.":"You haven’t registered any organizations yet."}</p>}
+    {(data as ManagedOrganization[]|null)?.map(org=><article className={styles.card} key={org.id}>
+      <header><div><h2>{org.name}</h2><p>{[kinds[org.kind][es?0:1],org.location].filter(Boolean).join(" · ")}</p></div>
+        <span className={styles.status} data-state={org.status}>{statusLabel(org.status,es)}</span>
+      </header>
+      <details><summary>{es?"Editar ficha":"Edit listing"}</summary>{form(org)}</details>
+    </article>)}
   </div></main>;
 }
