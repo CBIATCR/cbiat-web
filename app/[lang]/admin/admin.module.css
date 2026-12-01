@@ -9,9 +9,6 @@
 .card, .tool { background:var(--paper); border:1px solid var(--line); border-radius:.75rem; padding:clamp(14px,2.5vw,22px); }
 .card { display:grid; gap:.75rem; min-width:0; }
 .heading { justify-content:space-between; }
-.badge { padding:.18rem .65rem; border-radius:1rem; background:#e8edf1; font-size:.82rem; }
-.badge[data-status=pending] { background:#fff0c6; color:#69480a; }
-.badge[data-status=approved] { background:#dceee5; color:#205438; }
 .meta { color:#506174; font-size:.9rem; }
 .panel summary { cursor:pointer; font-weight:600; }
 .panel details[open] > summary { margin-bottom:.7rem; }
