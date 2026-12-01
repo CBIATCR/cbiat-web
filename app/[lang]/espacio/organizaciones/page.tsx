@@ -1,3 +1,4 @@
+import { StatusBadge } from "@/components/status-badge";
 import styles from "./management.module.css";
 import { notFound,redirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -41,7 +42,7 @@ export default async function MyOrganizations({params,searchParams}:{params:Prom
     {!error && data?.length===0 && <p className={styles.empty}>{es?"Todavía no registraste organizaciones.":"You haven’t registered any organizations yet."}</p>}
     {(data as ManagedOrganization[]|null)?.map(org=><article className={styles.card} key={org.id}>
       <header><div><h2>{org.name}</h2><p>{[kinds[org.kind][es?0:1],org.location].filter(Boolean).join(" · ")}</p></div>
-        <span className={styles.status} data-state={org.status}>{statusLabel(org.status,es)}</span>
+        <StatusBadge state={org.status}>{statusLabel(org.status,es)}</StatusBadge>
       </header>
       <details><summary>{es?"Editar ficha":"Edit listing"}</summary>{form(org)}</details>
     </article>)}
