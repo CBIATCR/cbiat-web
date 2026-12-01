@@ -1,0 +1,20 @@
+.card, .empty, .create[open] {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--surface-radius);
+  padding: var(--surface-padding);
+}
+.card header { display:flex; flex-wrap:wrap; align-items:start; justify-content:space-between; gap:.75rem; }
+.card header p { color:var(--muted); font-size:.9rem; }
+.status { border-radius:2rem; padding:.2rem .65rem; font-size:.85rem; }
+.status[data-state="approved"] { color:#205438; background:#dceee5; }
+.status[data-state="pending"] { color:#69480a; background:#fff0c6; }
+.status[data-state="rejected"] { color:#823025; background:#f7e6e2; }
+.card details { margin-top:1rem; border-top:1px solid var(--line); padding-top:.65rem; }
+.card summary, .create summary { cursor:pointer; font-weight:600; }
+.create summary { width:fit-content; background:var(--navy); color:white; padding:.65rem 1rem; border-radius:.5rem; }
+.form { padding-top:1rem; }
+.form select { width:100%; font:inherit; padding:.65rem; border:1px solid #87929c; border-radius:.35rem; }
+.form textarea { min-height:6rem; }
+.form p { font-size:.9rem; }
+.card summary:focus-visible,.create summary:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
