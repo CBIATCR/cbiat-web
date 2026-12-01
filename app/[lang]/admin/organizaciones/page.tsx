@@ -1,3 +1,4 @@
+import { StatusBadge } from "@/components/status-badge";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import styles from "../admin.module.css";
 import Link from "next/link";
@@ -31,7 +32,7 @@ export default async function Review({params,searchParams}:{params:Promise<{lang
     {error && <p role="alert">{es?"No se pudo cargar la lista.":"Unable to load listings."}</p>}
     {data?.length===0 && <p>{es?"Todavía no hay solicitudes.":"No submissions yet."}</p>}
     {(data as ManagedOrganization[]|null)?.map(org=><article key={org.id} className={styles.card}>
-      <div className={styles.heading}><h2>{org.name}</h2><span className={styles.badge} data-status={org.status}>{statusLabel(org.status,es)}</span></div><p className={styles.meta}>{[kinds[org.kind][es?0:1],org.location].filter(Boolean).join(" · ")}</p>
+      <div className={styles.heading}><h2>{org.name}</h2><StatusBadge state={org.status}>{statusLabel(org.status,es)}</StatusBadge></div><p className={styles.meta}>{[kinds[org.kind][es?0:1],org.location].filter(Boolean).join(" · ")}</p>
       {org.logo && <img src={org.logo} alt="" width={64} height={64} style={{objectFit:"contain"}}/>}
       <p>{org.description}</p><a href={org.website} rel="noreferrer">{org.website}</a>
       <form action={review}><input name="id" type="hidden" value={org.id}/><input name="revision" type="hidden" value={org.revision}/>
