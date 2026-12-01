@@ -80,7 +80,8 @@ export default async function Directory({ params, searchParams }: {
         <h1>{es ? "Directorio de personas" : "People directory"}</h1>
         {visible && <span className={styles.count}>{visible.length} {es ? (visible.length === 1 ? "perfil" : "perfiles") : (visible.length === 1 ? "profile" : "profiles")}</span>}
       </header>
-      {options.length > 0 && <nav className={styles.filters} aria-label={es ? "Filtrar por junta o comisión" : "Filter by board or commission"}>
+      {options.length > 0 && <nav className={styles.filters} aria-labelledby="directory-group-label">
+        <span id="directory-group-label" className={styles.filterLabel}>{es ? "Filtrar por junta o comisión" : "Filter by board or commission"}</span>
         <Link href={path} aria-current={!selected ? "page" : undefined}>{allLabel}</Link>
         {options.map(g => <Link key={g.id} href={{pathname:path, query:{grupo:g.id}}} aria-current={selected === g.id ? "page" : undefined}>{es ? g.name_es : g.name_en}</Link>)}
       </nav>}
