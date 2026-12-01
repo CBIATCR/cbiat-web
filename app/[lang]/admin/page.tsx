@@ -1,3 +1,4 @@
+import { StatusBadge } from "@/components/status-badge";
 import styles from "./admin.module.css";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -70,7 +71,7 @@ export default async function Admin({ params, searchParams }: {
     {result && <p role="status">{result==="ok"?(es?"Cambios guardados.":"Changes saved."):(es?"No se pudo guardar.":"Unable to save.")}</p>}
     {error && <p role="alert">{es?"No se pudo cargar la lista.":"Unable to load accounts."}</p>}
     {!error && data?.length===0 && <p>{es?"No hay cuentas con este estado.":"No accounts with this status."}</p>}
-    {(data as Entry[]|null)?.map(p=><article key={p.id} className={styles.card}><div className={styles.heading}><h2>{p.full_name || p.email}</h2><span className={styles.badge} data-status={p.status}>{labels[p.status]}</span></div><p className={styles.meta}>{[p.email,p.organization,p.title,new Date(p.applied_at).toLocaleDateString(lang)].filter(Boolean).join(" · ")}</p>
+    {(data as Entry[]|null)?.map(p=><article key={p.id} className={styles.card}><div className={styles.heading}><h2>{p.full_name || p.email}</h2><StatusBadge state={p.status}>{labels[p.status]}</StatusBadge></div><p className={styles.meta}>{[p.email,p.organization,p.title,new Date(p.applied_at).toLocaleDateString(lang)].filter(Boolean).join(" · ")}</p>
       {p.id===user.id?<p>{labels[p.role]}</p>:<form className={styles.controls} action={review}><input type="hidden" name="id" value={p.id}/>
         <label>{es?"Estado":"Status"}<select name="status" defaultValue={p.status}>{states.map(s=><option key={s} value={s}>{labels[s]}</option>)}</select></label>
         <label>{es?"Rol":"Role"}<select name="role" defaultValue={p.role}>{roles.map(s=><option key={s} value={s}>{labels[s]}</option>)}</select></label>
