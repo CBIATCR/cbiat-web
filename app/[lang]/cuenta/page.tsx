@@ -20,6 +20,7 @@ export default async function Account({ params, searchParams }: {
     verify: t("Revisá tu correo, confirmá la cuenta y luego iniciá sesión aquí.", "Check your email, confirm your account, then sign in here."),
     signin: t("Iniciá sesión con tu correo y contraseña. Si todavía no confirmaste el correo, revisá el enlace recibido.", "Sign in with your email and password. If you have not confirmed your email yet, check your confirmation link."),
     photo: t("Usá una foto JPG o PNG de hasta 512 KB.", "Choose a JPG or PNG photo up to 512 KB."),
+    passwordUpdated: t("Contraseña actualizada. Iniciá sesión con tu nueva contraseña.", "Password updated. Sign in with your new password."),
     saved: t("Perfil guardado.", "Profile saved."),
   };
   const msg = messages[(await searchParams).msg ?? ""];
@@ -46,6 +47,7 @@ export default async function Account({ params, searchParams }: {
         <label>{t("Contraseña","Password")}<input name="password" type="password" required minLength={register ? 8 : undefined} autoComplete={register ? "new-password" : "current-password"}/></label>
         {register && <small>{t("Usá al menos 8 caracteres.","Use at least 8 characters.")}</small>}
         <button className="button button-dark">{label}</button>
+        {!register && <Link href={`/${lang}/cuenta/recuperar`}>{t("¿Olvidaste tu contraseña?", "Forgot your password?")}</Link>}
       </form>;
     })}</div> : <>
       <p>{user.email}</p>
